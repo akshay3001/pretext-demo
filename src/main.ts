@@ -1,6 +1,7 @@
 import './style.css'
 import { prepareWithSegments, layoutWithLines } from '@chenglou/pretext'
 import { mountVList, unmountVList } from './vlist'
+import { mountJsonNodes, unmountJsonNodes } from './jsonNodes'
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 
@@ -10,9 +11,12 @@ function router() {
   cleanupHome?.()
   cleanupHome = null
   unmountVList()
+  unmountJsonNodes()
 
   if (location.hash === '#vlist') {
     mountVList(app)
+  } else if (location.hash === '#json-nodes') {
+    cleanupHome = mountJsonNodes(app)
   } else {
     cleanupHome = mountHome()
   }
@@ -21,13 +25,14 @@ function router() {
 window.addEventListener('hashchange', router)
 router()
 
-export function renderNav(active: 'home' | 'vlist'): string {
+export function renderNav(active: string): string {
   return `
   <nav class="site-nav">
     <a href="#" class="nav-brand">@chenglou/pretext</a>
     <div class="nav-links">
       <a href="#"${active === 'home' ? ' class="nav-active"' : ''}>Demo</a>
       <a href="#vlist"${active === 'vlist' ? ' class="nav-active"' : ''}>Virtualized List</a>
+      <a href="#json-nodes"${active === 'json-nodes' ? ' class="nav-active"' : ''}>JSON Explorer</a>
     </div>
   </nav>`
 }

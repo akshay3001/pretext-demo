@@ -284,6 +284,106 @@ code.hl {
   color: var(--green);
 }
 
+/* ─── JSON Node Explorer ─────────────────────────────────────────────────── */
+
+.jn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin-bottom: 0;
+}
+
+.jn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.jn-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.jn-sep {
+  width: 1px;
+  height: 24px;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.jn-btn {
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.jn-btn:hover {
+  color: var(--text);
+  background: #2e2e48;
+}
+
+.jn-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.jn-icon-row {
+  display: flex;
+  gap: 3px;
+}
+
+.jn-icon-btn {
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  width: 30px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, background 0.15s;
+  line-height: 1;
+}
+
+.jn-icon-btn:hover {
+  color: var(--text);
+  background: #2e2e48;
+  border-color: var(--accent);
+}
+
+.jn-hint {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ─── Comparison ─────────────────────────────────────────────────────────── */
+
 /* Comparison */
 .comparison {
   display: grid;
